@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Vedas Perfumería - Los mejores perfumes originales al mejor precio. Envíos a todo México.">
+    <title>Vedas Perfumería | Perfumes Originales</title>
+    <style>
+        /* ============================================================
+           ESTILOS PROFESIONALES - VEDAS PERFUMERÍA
+           ============================================================ */
+
+        /* VARIABLES PARA MODO OSCURO/CLARO */
+        :root {
+            --bg-body: #f8f6f2;
+            --bg-card: white;
+            --bg-header: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            --text-primary: #1a1a1a;
+            --text-secondary: #0f3460;
+            --text-light: #888;
+            --border-color: #e0ddd8;
+            --bg-input: white;
+            --bg-item: #faf8f6;
+            --bg-item-hover: #f0ece6;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.10);
+            --bg-categoria: #f8f6f2;
+            --bg-categoria-hover: #f0ece6;
+        }
+
+        .dark-mode {
+            --bg-body: #12121a;
+            --bg-card: #1a1a2e;
+            --bg-header: linear-gradient(135deg, #0a0a14, #12121a, #1a1a2e);
+            --text-primary: #e0e0e0;
+            --text-secondary: #f5c842;
+            --text-light: #888;
+            --border-color: #2a2a3e;
+            --bg-input: #1a1a2e;
+            --bg-item: #22223a;
+            --bg-item-hover: #2a2a4a;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --bg-categoria: #1a1a2e;
+            --bg-categoria-hover: #22223a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--bg-header);
+            padding: 1rem 1.5rem;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            transition: background 0.3s;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+        }
+
+        .logo .sub {
+            font-size: 0.6rem;
+            color: #f5c842;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .btn-whatsapp-header {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp-header:hover {
+            transform: scale(1.03);
+            box-shadow: 0 2px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.2s;
+        }
+
+        .cart-icon:hover {
+            transform: scale(1.05);
+            color: #f5c842;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #f5c842;
+            color: #0a2f44;
+            font-size: 0.55rem;
+            font-weight: 700;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* BOTÓN MODO OSCURO/CLARO */
+        .btn-darkmode {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.4rem 0.7rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .btn-darkmode:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        /* HERO - PORTADA */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 55vh;
+            min-height: 350px;
+            max-height: 550px;
+            overflow: hidden;
+            background: #1a1a2e;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero-overlay h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-overlay .slogan {
+            font-size: 1.4rem;
+            color: #f5c842;
+            margin-top: 0.3rem;
+            letter-spacing: 4px;
+            font-weight: 300;
+        }
+
+        .hero-overlay .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 0.75rem;
+        }
+
+        .hero-overlay .badge {
+            display: inline-block;
+            background: rgba(245, 200, 66, 0.12);
+            border: 1px solid #f5c842;
+            padding: 0.25rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            color: #f5c842;
+            letter-spacing: 1px;
+        }
+
+        /* CONTENEDOR */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem 2rem;
+        }
+
+        /* SECCIÓN PRECIOS Y PROMOCIÓN */
+        .prices-promo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            flex: 1;
+            min-width: 140px;
+            max-width: 220px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .price-card .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .price-card .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .price-card .value small {
+            font-size: 0.75rem;
+            font-weight: 400;
+        }
+
+        /* PROMOCIÓN DESTACADA */
+        .promo-banner {
+            background: linear-gradient(135deg, #f5c842, #d4a83a);
+            border-radius: 20px;
+            padding: 1.5rem 2rem;
+            margin: 1.5rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 20px rgba(245, 200, 66, 0.3);
+        }
+
+        .promo-banner .promo-info h3 {
+            font-size: 1.3rem;
+            color: #1a1a2e;
+        }
+
+        .promo-banner .promo-info p {
+            font-size: 0.9rem;
+            color: #1a1a2e;
+        }
+
+        .promo-banner .promo-info .precio {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .promo-banner .promo-imagen {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .promo-banner .promo-imagen img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid white;
+        }
+
+        .promo-banner .promo-imagen .mas {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        /* ============================================================
+           SECCIÓN DE CATEGORÍA CON ACORDEÓN
+           ============================================================ */
+        .categoria-section {
+            margin: 1.5rem 0;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .categoria-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.2rem 1.5rem;
+            cursor: pointer;
+            background: var(--bg-categoria);
+            transition: background 0.2s;
+            user-select: none;
+        }
+
+        .categoria-header:hover {
+            background: var(--bg-categoria-hover);
+        }
+
+        .categoria-header .icono {
+            font-size: 2rem;
+        }
+
+        .categoria-header h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            font-family: 'Georgia', serif;
+            color: var(--text-secondary);
+            transition: color 0.3s;
+        }
+
+        .categoria-header .sub-cat {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-left: 0.5rem;
+        }
+
+        .categoria-header .toggle-icon {
+            margin-left: auto;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            transition: transform 0.3s ease;
+        }
+
+        .categoria-header .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .categoria-contenido {
+            display: none;
+            padding: 1.5rem;
+            gap: 1.5rem;
+            background: var(--bg-card);
+            transition: background 0.3s;
+        }
+
+        .categoria-contenido.open {
+            display: flex;
+        }
+
+        .categoria-imagen {
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--border-color);
+            transition: border-color 0.3s;
+        }
+
+        .categoria-imagen img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .categoria-contenido .busqueda-wrapper {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .categoria-contenido .busqueda-wrapper input {
+            width: 100%;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            border: 2px solid var(--border-color);
+            font-size: 0.85rem;
+            background: var(--bg-input);
+            color: var(--text-primary);
+            transition: all 0.2s;
+            margin-bottom: 0.8rem;
+        }
+
+        .categoria-contenido .busqueda-wrapper input:focus {
+            outline: none;
+            border-color: #0f3460;
+            box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+        }
+
+        .dark-mode .categoria-contenido .busqueda-wrapper input:focus {
+            border-color: #f5c842;
+            box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.2);
+        }
+
+        /* LISTA DE PRODUCTOS */
+        .products-list-cat {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            max-height: 350px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .products-list-cat::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .products-list-cat::-webkit-scrollbar-track {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .products-list-cat::-webkit-scrollbar-thumb {
+            background: var(--text-secondary);
+            border-radius: 4px;
+        }
+
+        .product-item-cat {
+            background: var(--bg-item);
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.15s;
+        }
+
+        .product-item-cat:hover {
+            background: var(--bg-item-hover);
+            border-color: var(--text-secondary);
+        }
+
+        .product-item-cat .info {
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .product-item-cat .info .name {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .product-item-cat .info .marca {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            background: rgba(15, 52, 96, 0.1);
+            padding: 0.05rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .dark-mode .product-item-cat .info .marca {
+            background: rgba(245, 200, 66, 0.15);
+            color: #f5c842;
+        }
+
+        .product-item-cat .info .aroma-tag {
+            font-size: 0.55rem;
+            color: #6c3a2a;
+            background: #f0e8e0;
+            padding: 0.05rem 0.5rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 0.3rem;
+        }
+
+        .dark-mode .product-item-cat .info .aroma-tag {
+            background: #3a2a1a;
+            color: #d4a83a;
+        }
+
+        .product-item-cat .price-info {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            text-align: right;
+            min-width: 100px;
+        }
+
+        .product-item-cat .price-info small {
+            font-weight: 400;
+            color: var(--text-light);
+            font-size: 0.6rem;
+        }
+
+        .product-item-cat .btn-add {
+            background: var(--text-secondary);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.65rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .product-item-cat .btn-add:hover {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+
+        .product-item-cat .btn-add.added {
+            background: #2d7d46;
+        }
+
+        .sin-resultados {
+            text-align: center;
+            color: var(--text-light);
+            padding: 1rem;
+            font-size: 0.85rem;
+        }
+
+        /* SECCIÓN ÁRABES */
+        .categoria-arabe .categoria-header h2 {
+            color: #6c3a2a;
+        }
+
+        .dark-mode .categoria-arabe .categoria-header h2 {
+            color: #d4a83a;
+        }
+
+        .categoria-arabe .categoria-imagen {
+            border-color: #6c3a2a;
+        }
+
+        .categoria-arabe .product-item-cat .info .marca {
+            background: #6c3a2a22;
+            color: #6c3a2a;
+        }
+
+        .dark-mode .categoria-arabe .product-item-cat .info .marca {
+            background: rgba(212, 168, 58, 0.15);
+            color: #d4a83a;
+        }
+
+        /* CARRITO MODAL */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-modal {
+            background: var(--bg-card);
+            border-radius: 28px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+            color: var(--text-primary);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-modal h2 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f5c842;
+            padding-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .cart-modal .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.2s;
+        }
+
+        .cart-modal .close-cart:hover {
+            color: var(--text-primary);
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item .item-info {
+            flex: 1;
+        }
+
+        .cart-item .item-info .item-name {
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .cart-item .item-info .item-detail {
+            font-size: 0.65rem;
+            color: var(--text-light);
+        }
+
+        .cart-item .item-price {
+            font-weight: 700;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .cart-item .btn-remove {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.7rem;
+            transition: background 0.2s;
+        }
+
+        .cart-item .btn-remove:hover {
+            background: #c0392b;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-top: 2px solid var(--text-secondary);
+            margin-top: 0.3rem;
+            color: var(--text-primary);
+        }
+
+        .cart-empty {
+            text-align: center;
+            color: var(--text-light);
+            padding: 1.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .btn-checkout {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-checkout:hover {
+            transform: scale(1.01);
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-checkout:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-checkout-secundario {
+            background: var(--text-secondary);
+            color: white;
+            border: none;
+            padding: 0.7rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-checkout-secundario:hover {
+            opacity: 0.8;
+        }
+
+        /* MAYOREO */
+        .mayoreo-section {
+            background: var(--bg-header);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            transition: background 0.3s;
+        }
+
+        .mayoreo-section h3 {
+            font-size: 1.5rem;
+            color: #f5c842;
+        }
+
+        .mayoreo-section p {
+            font-size: 0.95rem;
+            color: #ccc;
+            margin-top: 0.5rem;
+        }
+
+        .mayoreo-section .precio-mayoreo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f5c842;
+            margin-top: 0.5rem;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--bg-header);
+            color: #ccc;
+            padding: 2rem 1rem;
+            text-align: center;
+            margin-top: 2rem;
+            transition: background 0.3s;
+        }
+
+        .footer .mexico-flag {
+            color: #f5c842;
+            font-weight: 700;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .header-actions {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .logo h1 {
+                font-size: 1.2rem;
+            }
+            .hero {
+                height: 40vh;
+                min-height: 250px;
+            }
+            .hero-overlay h2 {
+                font-size: 2rem;
+            }
+            .hero-overlay .slogan {
+                font-size: 1rem;
+            }
+            .categoria-contenido {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .categoria-imagen {
+                width: 100%;
+                height: 200px;
+            }
+            .product-item-cat {
+                flex-direction: column;
+                align-items: stretch;
+                text-align: center;
+            }
+            .product-item-cat .price-info {
+                text-align: center;
+            }
+            .cart-modal {
+                padding: 0.8rem;
+            }
+            .promo-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+            .promo-banner .promo-imagen {
+                justify-content: center;
+            }
+            .categoria-header h2 {
+                font-size: 1.1rem;
+            }
+            .categoria-header .sub-cat {
+                font-size: 0.6rem;
+            }
+            .categoria-header {
+                padding: 0.8rem 1rem;
+            }
+            .prices-promo {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .price-card {
+                min-width: 100px;
+                max-width: 160px;
+                padding: 0.8rem 1rem;
+            }
+            .price-card .value {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🌿 VEDAS</h1>
+                <div class="sub">PERFUMERÍA · CALIDAD GARANTIZADA</div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-darkmode" id="btnDarkMode" title="Cambiar modo oscuro/claro">
+                    🌙
+                </button>
+                <a href="https://wa.me/528134674547?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20perfumes%20de%20Vedas." target="_blank" class="btn-whatsapp-header">
+                    💬 WhatsApp
+                </a>
+                <div class="cart-icon" id="cartIcon">
+                    🛒
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO - PORTADA ========== -->
+    <section class="hero">
+        <img src="imagen-portada.jpg" alt="Vedas Perfumería - Perfumes Originales" loading="lazy" onerror="this.src='https://via.placeholder.com/1400x550/1a1a2e/f5c842?text=VEDAS+PERFUMER%C3%8DA'">
+        <div class="hero-overlay">
+            <h2>🌿 VEDAS PERFUMERÍA</h2>
+            <div class="slogan">La esencia de la elegancia</div>
+            <div class="badges">
+                <span class="badge">✨ CALIDAD GARANTIZADA</span>
+                <span class="badge">💰 EL MEJOR PRECIO</span>
+                <span class="badge">🇲🇽 100% MEXICANOS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTENEDOR ========== -->
+    <div class="container">
+
+        <!-- SECCIÓN PRECIOS Y PROMOCIÓN -->
+        <div class="prices-promo">
+            <div class="price-card">
+                <div class="label">Presentación 60 ML</div>
+                <div class="value">$250</div>
+            </div>
+            <div class="price-card">
+                <div class="label">Presentación 10 ML</div>
+                <div class="value">$80</div>
+            </div>
+            <div class="price-card" style="border-color: #f5c842; background: rgba(245, 200, 66, 0.05);">
+                <div class="label">🎁 Promoción</div>
+                <div class="value" style="font-size: 1.2rem;">3x10 ML + Crema</div>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #f5c842;">$200</div>
+            </div>
+        </div>
+
+        <!-- PROMOCIÓN DESTACADA (con imagen) -->
+        <div class="promo-banner">
+            <div class="promo-info">
+                <h3>🎁 PROMOCIÓN ESPECIAL</h3>
+                <p>3 Perfumes de 10 ML a escoger + Crema hidratante de 35 ML</p>
+                <div class="precio">$200</div>
+            </div>
+            <div class="promo-imagen">
+                <img src="imagen3.jpg" alt="Perfumes 10 ML" onerror="this.src='https://via.placeholder.com/70x70/f5c842/1a1a2e?text=10ML'">
+                <span class="mas">+</span>
+                <img src="imagen3.jpg" alt="Crema hidratante" onerror="this.src='https://via.placeholder.com/70x70/f5c842/1a1a2e?text=CREMA'">
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN DAMA (ACORDEÓN) ========== -->
+        <div class="categoria-section">
+            <div class="categoria-header" onclick="toggleCategoria(this)">
+                <span class="icono">🌸</span>
+                <h2>Perfumes de Dama</h2>
+                <span class="sub-cat">Esencias florales, dulces y frescas</span>
+                <span class="toggle-icon open">▼</span>
+            </div>
+            <div class="categoria-contenido open">
+                <div class="categoria-imagen">
+                    <img src="imagen1.jpg" alt="Perfumes de Dama" onerror="this.src='https://via.placeholder.com/200x200/1a1a2e/f5c842?text=DAMA'">
+                </div>
+                <div class="busqueda-wrapper">
+                    <input type="text" id="buscarDama" placeholder="🔍 Busca por nombre, marca o aroma... ej: floral, vainilla, Carolina Herrera">
+                    <div class="products-list-cat" id="listaDama"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN CABALLERO (ACORDEÓN) ========== -->
+        <div class="categoria-section">
+            <div class="categoria-header" onclick="toggleCategoria(this)">
+                <span class="icono">👔</span>
+                <h2>Perfumes de Caballero</h2>
+                <span class="sub-cat">Esencias amaderadas, frescas y orientales</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="categoria-contenido">
+                <div class="categoria-imagen">
+                    <img src="imagen2.jpg" alt="Perfumes de Caballero" onerror="this.src='https://via.placeholder.com/200x200/1a1a2e/f5c842?text=CABALLERO'">
+                </div>
+                <div class="busqueda-wrapper">
+                    <input type="text" id="buscarCaballero" placeholder="🔍 Busca por nombre, marca o aroma... ej: amaderado, fresco, Paco Rabanne">
+                    <div class="products-list-cat" id="listaCaballero"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN ÁRABES (ACORDEÓN) ========== -->
+        <div class="categoria-section categoria-arabe">
+            <div class="categoria-header" onclick="toggleCategoria(this)">
+                <span class="icono">🕌</span>
+                <h2>Perfumes Árabes</h2>
+                <span class="sub-cat">Esencias intensas, orientales y exóticas</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="categoria-contenido">
+                <div class="categoria-imagen">
+                    <img src="imagen2.jpg" alt="Perfumes Árabes" onerror="this.src='https://via.placeholder.com/200x200/6c3a2a/f5c842?text=ARABES'">
+                </div>
+                <div class="busqueda-wrapper">
+                    <input type="text" id="buscarArabe" placeholder="🔍 Busca por nombre, marca o aroma... ej: oud, ambar, Armaf">
+                    <div class="products-list-cat" id="listaArabe"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SECCIÓN MAYOREO ========== -->
+        <div class="mayoreo-section">
+            <h3>📦 PRECIOS A MAYOREO</h3>
+            <p>¿Quieres revender? ¡Aprovecha nuestros precios especiales!</p>
+            <div class="precio-mayoreo">A partir de 10 piezas</div>
+            <p style="font-size:0.8rem; color:#aaa; margin-top:0.3rem;">Contáctanos para conocer los precios según tu pedido</p>
+            <a href="https://wa.me/528134674547?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20precios%20a%20mayoreo%20de%20perfumes." target="_blank" style="display:inline-block; margin-top:0.8rem; background:#f5c842; color:#1a1a2e; padding:0.5rem 1.5rem; border-radius:40px; font-weight:700; text-decoration:none;">
+                💬 Preguntar por mayoreo
+            </a>
+        </div>
+
+    </div>
+
+    <!-- ========== CARRITO MODAL ========== -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-modal">
+            <h2>
+                🛒 Tu Carrito
+                <button class="close-cart" id="closeCart">&times;</button>
+            </h2>
+            <div id="cartItems">
+                <div class="cart-empty">No hay productos en tu carrito.</div>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="totalPrice">$0</span>
+            </div>
+            <a href="#" class="btn-checkout" id="btnCheckout" target="_blank">
+                💬 Pedir por WhatsApp
+            </a>
+            <a href="#" class="btn-checkout-secundario" id="btnInfoWhatsApp" target="_blank">
+                📋 Solicitar información
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <p>🌿 Vedas Perfumería</p>
+        <p class="mexico-flag">✨ CALIDAD GARANTIZADA · EL MEJOR PRECIO · PASION</p>
+        <p style="font-size:0.65rem; margin-top:0.3rem; color:#888;">Presentaciones: 60 ML · 10 ML · Envíos a todo México</p>
+    </footer>
+
+    <script>
+        // ============================================================
+        // DATOS DE PRODUCTOS CON AROMAS
+        // ============================================================
+
+        const productos = [
+            // ========== DAMA ==========
+            { id: 1, nombre: "Abercrombie & Fitch Authentic Woman", marca: "Abercrombie & Fitch", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, fresco, limpio" },
+            { id: 2, nombre: "Adolfo Dominguez Terracota Musk", marca: "Adolfo Dominguez", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "musk, terroso, cálido" },
+            { id: 3, nombre: "Adolfo Dominguez Nude Musk EDP", marca: "Adolfo Dominguez", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "musk, floral, suave" },
+            { id: 4, nombre: "Ariana Grande Moonlight", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, frutal, vainilla" },
+            { id: 5, nombre: "Ariana Grande Cloud", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, floral, vainilla" },
+            { id: 6, nombre: "Ariana Grande Thank U Next", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "frutal, floral, dulce" },
+            { id: 7, nombre: "Ariana Grande R.E.M", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, almizclado, dulce" },
+            { id: 8, nombre: "Ariana Grande God Is Woman", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, dulce" },
+            { id: 9, nombre: "Ariana Grande Sweet Like Candy", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, frutal, goloso" },
+            { id: 10, nombre: "Ariana Grande Mod Vanilla", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "vainilla, dulce, cálido" },
+            { id: 11, nombre: "Ariana Grande Cloud Pink", marca: "Ariana Grande", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, floral, vainilla" },
+            { id: 12, nombre: "Azzaro Wanted Girl", marca: "Azzaro", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, dulce" },
+            { id: 13, nombre: "Balenciaga Rumba", marca: "Balenciaga", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, cálido" },
+            { id: 14, nombre: "Bebe Sheer", marca: "Bebe", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, limpio" },
+            { id: 15, nombre: "Bebe Glam", marca: "Bebe", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250, precio_10: 80,
+                tallas: "60 ML · 10 ML", aroma: "floral, dulce, elegante" },
+            { id: 16, nombre: "Benetton United Dream Together", marca: "Benetton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, limpio" },
+            { id: 17, nombre: "Benetton Sisterland Red Rose", marca: "Benetton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, intenso" },
+            { id: 18, nombre: "Benetton United Dreams Green Cactus", marca: "Benetton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "verde, fresco, floral" },
+            { id: 19, nombre: "Beyonce Ce Noir", marca: "Beyonce", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, intenso" },
+            { id: 20, nombre: "Billie Eilish Eilish Eau De Parfum", marca: "Billie Eilish", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "vainilla, madera, dulce" },
+            { id: 21, nombre: "Britney Spears Fantasy", marca: "Britney Spears", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, frutal, goloso" },
+            { id: 22, nombre: "Burberry Burberry Her", marca: "Burberry", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, dulce" },
+            { id: 23, nombre: "Burberry Burberry For Woman", marca: "Burberry", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, elegante, clásico" },
+            { id: 24, nombre: "Burberry Her Elixir", marca: "Burberry", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, intenso" },
+            { id: 25, nombre: "Burberry Goddess", marca: "Burberry", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, vainilla, cálido" },
+            { id: 26, nombre: "Bvlgari Omnia By Mary Katrantzou", marca: "Bvlgari", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, elegante" },
+            { id: 27, nombre: "Bvlgari Chill & Sole", marca: "Bvlgari", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "fresco, floral, veraniego" },
+            { id: 28, nombre: "Bvlgari Omnia Amethyste", marca: "Bvlgari", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, iris, elegante" },
+            { id: 29, nombre: "By Kilian Can't Stop Loving You", marca: "By Kilian", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, intenso" },
+            { id: 30, nombre: "By Maluma Jade Royalty", marca: "By Maluma", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, elegante" },
+            { id: 31, nombre: "Cacharel Amor Amor", marca: "Cacharel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, dulce" },
+            { id: 32, nombre: "Cacharel Yes I Am", marca: "Cacharel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, intenso" },
+            { id: 33, nombre: "Calvin Klein Euphoria Essence", marca: "Calvin Klein", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, intenso" },
+            { id: 34, nombre: "Carlo Corinto Fare Follie", marca: "Carlo Corinto", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, dulce" },
+            { id: 35, nombre: "Carolina Herrera 212 Sexy", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, sexy" },
+            { id: 36, nombre: "Carolina Herrera CH", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, elegante, clásico" },
+            { id: 37, nombre: "Carolina Herrera 212 VIP", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, vibrante" },
+            { id: 38, nombre: "Carolina Herrera 212 VIP Rosé", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosado, fresco" },
+            { id: 39, nombre: "Carolina Herrera Good Girl", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, intenso" },
+            { id: 40, nombre: "Carolina Herrera CH Privée", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, elegante, sofisticado" },
+            { id: 41, nombre: "Carolina Herrera CH Queen", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, intenso, regio" },
+            { id: 42, nombre: "Carolina Herrera Good Girl Velvet", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, aterciopelado" },
+            { id: 43, nombre: "Carolina Herrera 212 VIP Rosé Red", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, rosado, intenso" },
+            { id: 44, nombre: "Carolina Herrera Good Girl Supreme", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, supremo" },
+            { id: 45, nombre: "Carolina Herrera Very Good Girl", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, frutal, vibrante" },
+            { id: 46, nombre: "Carolina Herrera Good Girl Superstar", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, estrella" },
+            { id: 47, nombre: "Carolina Herrera 212 Heroes", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, heroico, intenso" },
+            { id: 48, nombre: "Carolina Herrera CH Hot! Hot! Hot!", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, cálido, veraniego" },
+            { id: 49, nombre: "Carolina Herrera La Bomba EDP", marca: "Carolina Herrera", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, intenso, explosivo" },
+            { id: 50, nombre: "Carolina Herrera Good Girl Blush", marca: "Carolina Herrera", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, dulce, sonrojado" },
+            { id: 51, nombre: "Cartier Eau De Cartier", marca: "Cartier", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, cítrico, fresco" },
+            { id: 52, nombre: "Cartier La Panthere", marca: "Cartier", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, felino" },
+            { id: 53, nombre: "Cartier Baiser Volé", marca: "Cartier", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, lirio, elegante" },
+            { id: 54, nombre: "Cartier Insouciance", marca: "Cartier", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, despreocupado" },
+            { id: 55, nombre: "Chanel Chance", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, cítrico, fresco" },
+            { id: 56, nombre: "Chanel Chanel 5", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, aldehído, clásico" },
+            { id: 57, nombre: "Chanel Coco Mademoiselle", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, elegante" },
+            { id: 58, nombre: "Chanel Coco Chanel", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, clásico" },
+            { id: 59, nombre: "Chanel Chance Eau Vive", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, floral, vibrante" },
+            { id: 60, nombre: "Chanel Gabrielle", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, solar, luminoso" },
+            { id: 61, nombre: "Chanel Chance Eau Fraiche", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, floral, fresco" },
+            { id: 62, nombre: "Chanel Chance Eau Tendre", marca: "Chanel", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, tierno" },
+            { id: 63, nombre: "Chloe Chloe L'Eau", marca: "Chloe", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, elegante" },
+            { id: 64, nombre: "Chloe Nomade", marca: "Chloe", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, nómada" },
+            { id: 65, nombre: "Chloe Rosas", marca: "Chloe", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, elegante" },
+            { id: 66, nombre: "Christian Audigier Ed Hardy Mujer EDT", marca: "Christian Audigier", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, frutal, tatuaje" },
+            { id: 67, nombre: "Audigista Cristiano Ed Hardy", marca: "Audigista Cristiano", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, intenso, tatuaje" },
+            { id: 68, nombre: "Clinica Feliz", marca: "Clinica", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, floral, feliz" },
+            { id: 69, nombre: "Coty Campo De Vainilla", marca: "Coty", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "vainilla, dulce, cálido" },
+            { id: 70, nombre: "Davidoff Cool Water", marca: "Davidoff", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, marino" },
+            { id: 71, nombre: "Davidoff Cool Water Arrecife De C", marca: "Davidoff", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, coral" },
+            { id: 72, nombre: "Diesel Diesel Para Toda La Vida", marca: "Diesel", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, intenso, eterno" },
+            { id: 73, nombre: "Dior Adicto 2", marca: "Dior", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, adictivo" },
+            { id: 74, nombre: "Dior J'Adore", marca: "Dior", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, elegante, icónico" },
+            { id: 75, nombre: "Dior Miss Dior Cherie", marca: "Dior", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, chic" },
+            { id: 76, nombre: "Dior Addict Eau Delice", marca: "Dior", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, delicioso" },
+            { id: 77, nombre: "Dior Miss Dior Eau De Parfum", marca: "Dior", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, clásico" },
+            { id: 78, nombre: "Donna Karam B Delicious", marca: "Donna Karam", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, delicioso" },
+            { id: 79, nombre: "Dolce & Gabbana Light Blue", marca: "Dolce & Gabbana", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, floral, mediterráneo" },
+            { id: 80, nombre: "Dolce & Gabbana The One", marca: "Dolce & Gabbana", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, único" },
+            { id: 81, nombre: "Dolce & Gabbana Dolce", marca: "Dolce & Gabbana", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, delicado" },
+            { id: 82, nombre: "Dolce & Gabbana Dolce Rosa", marca: "Dolce & Gabbana", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, delicado" },
+            { id: 83, nombre: "Dolce & Gabbana Q De Dolce Gabbana", marca: "Dolce & Gabbana", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, sofisticado" },
+            { id: 84, nombre: "Dolce & Gabbana Devoción", marca: "Dolce & Gabbana", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, devoto" },
+            { id: 85, nombre: "Givenchy Amarige", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, cálido, intenso" },
+            { id: 86, nombre: "Givenchy Very Irresistible", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosa, irresistible" },
+            { id: 87, nombre: "Givenchy Absolutamente Irresistible", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, intenso, absoluto" },
+            { id: 88, nombre: "Givenchy Ángel O Demonio", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, dual" },
+            { id: 89, nombre: "Givenchy Irresistible", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosa, irresistible" },
+            { id: 90, nombre: "Givenchy L'Interdit EDP Rojo", marca: "Givenchy", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, prohibido" },
+            { id: 91, nombre: "Gucci Gucci Bloom Nettare Di Fiori", marca: "Gucci", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, miel, intenso" },
+            { id: 92, nombre: "Gucci Gucci Bloom", marca: "Gucci", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, blanco, fresco" },
+            { id: 93, nombre: "Gucci Gucci Guilty EDP Intenso", marca: "Gucci", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, culpable" },
+            { id: 94, nombre: "Hermes Kelly Caleche", marca: "Hermes", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, elegante" },
+            { id: 95, nombre: "Hilary Duff Con Amor", marca: "Hilary Duff", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, amor" },
+            { id: 96, nombre: "Hollister Malaia", marca: "Hollister", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, juvenil" },
+            { id: 97, nombre: "Hugo Boss Hugo XX", marca: "Hugo Boss", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, intenso" },
+            { id: 98, nombre: "Hugo Boss El Elixir", marca: "Hugo Boss", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, elixir" },
+            { id: 99, nombre: "Jean Paul Gaultier Escándalo", marca: "Jean Paul Gaultier", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, escandaloso" },
+            { id: 100, nombre: "Jean Paul Gaultier Gaultier Divine Elixir", marca: "Jean Paul Gaultier", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, divino, elixir" },
+            { id: 101, nombre: "Jean Paul Gaultier La Belle", marca: "Jean Paul Gaultier", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, bella" },
+            { id: 102, nombre: "Jennifer Aniston Lolavie", marca: "Jennifer Aniston", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, vida" },
+            { id: 103, nombre: "Jesús Del Pozo Halloween", marca: "Jesús Del Pozo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, misterioso" },
+            { id: 104, nombre: "Jesus Del Pozo Halloween Blossom", marca: "Jesus Del Pozo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, florido" },
+            { id: 105, nombre: "Jimmy Choo I Want Choo Forever", marca: "Jimmy Choo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, eterno" },
+            { id: 106, nombre: "Jimmy Choo Jimmy Choo Fever", marca: "Jimmy Choo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, fiebre" },
+            { id: 107, nombre: "Juicy Couture Oui Juicy Couture", marca: "Juicy Couture", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, jugoso" },
+            { id: 108, nombre: "Juicy Couture Viva La Juicy Neon", marca: "Juicy Couture", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, neón" },
+            { id: 109, nombre: "Juicy Couture I Love Juicy Couture", marca: "Juicy Couture", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, amor" },
+            { id: 110, nombre: "Justin Bieber Someday", marca: "Justin Bieber", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, algún día" },
+            { id: 111, nombre: "Katy Perry Meow", marca: "Katy Perry", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, gatuno" },
+            { id: 112, nombre: "Katy Perry Purr", marca: "Katy Perry", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, ronroneo" },
+            { id: 113, nombre: "Kenzo Flower By Kenzo L'Elixir", marca: "Kenzo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amapola, elixir" },
+            { id: 114, nombre: "Kenzo Flower By Kenzo Poppy", marca: "Kenzo", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amapola, poppy" },
+            { id: 115, nombre: "Kim Kardashian Kimoji Cherry", marca: "Kim Kardashian", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, cereza" },
+            { id: 116, nombre: "Lacoste Touch Of Pink", marca: "Lacoste", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosado, toque" },
+            { id: 117, nombre: "Lacoste 12.12 Natural", marca: "Lacoste", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, natural, fresco" },
+            { id: 118, nombre: "Lacoste 12.12 Elegant", marca: "Lacoste", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, elegante, sofisticado" },
+            { id: 119, nombre: "Lacoste 12.12 Sparkling", marca: "Lacoste", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, chispeante, brillante" },
+            { id: 120, nombre: "Lacoste L.12.12 Rose Eau Intense", marca: "Lacoste", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, intenso" },
+            { id: 121, nombre: "Lancome La Vie Est Belle", marca: "Lancome", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, bella vida" },
+            { id: 122, nombre: "Lancome Idole", marca: "Lancome", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosado, ídolo" },
+            { id: 123, nombre: "Lancome Idole Aura", marca: "Lancome", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, rosado, aura" },
+            { id: 124, nombre: "Lancome La Vie Est Belle Intensement", marca: "Lancome", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, intenso" },
+            { id: 125, nombre: "Lancome La Vie Est Belle L'Elixir EDP", marca: "Lancome", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, dulce, elixir" },
+            { id: 126, nombre: "Louis Vuitton Attrapes Reves", marca: "Louis Vuitton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, sueños" },
+            { id: 127, nombre: "Louis Vuitton Rose Des Vents", marca: "Louis Vuitton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, viento" },
+            { id: 128, nombre: "Maluma Amethyst Royalty EDP", marca: "Maluma", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, real" },
+            { id: 129, nombre: "Marc Jacobs Perfect", marca: "Marc Jacobs", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, almizclado, perfecto" },
+            { id: 130, nombre: "Marc Jacobs Daisy", marca: "Marc Jacobs", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresia, margarita" },
+            { id: 131, nombre: "Marc Jacobs Perfect EDT", marca: "Marc Jacobs", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, almizclado, perfecto" },
+            { id: 132, nombre: "Marc Jacobs Divine Decadence", marca: "Marc Jacobs", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, divino" },
+            { id: 133, nombre: "Montblanc Lady Emblem", marca: "Montblanc", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, emblema" },
+            { id: 134, nombre: "Montblanc Signature", marca: "Montblanc", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, almizclado, firma" },
+            { id: 135, nombre: "Moschino Toy", marca: "Moschino", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, juguete" },
+            { id: 136, nombre: "Moschino Toy 2", marca: "Moschino", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, juguete 2" },
+            { id: 137, nombre: "Moschino Toy 2 Bumble Gum", marca: "Moschino", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, chicle, goloso" },
+            { id: 138, nombre: "Nina Ricci Nina Pop", marca: "Nina Ricci", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, pop" },
+            { id: 139, nombre: "Nina Ricci L'Extase Caresse De Roses", marca: "Nina Ricci", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, éxtasis" },
+            { id: 140, nombre: "Nina Ricci Luna", marca: "Nina Ricci", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, luna" },
+            { id: 141, nombre: "One Direction That Moment", marca: "One Direction", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, momento" },
+            { id: 142, nombre: "Paco Rabanne Lady Million", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, millonario" },
+            { id: 143, nombre: "Paco Rabanne Olympea", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, olímpico" },
+            { id: 144, nombre: "Paco Rabanne Lady Million Lucky", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, millonario" },
+            { id: 145, nombre: "Paco Rabanne Olympea Blossom", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, florido" },
+            { id: 146, nombre: "Paco Rabanne Fame", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, fama" },
+            { id: 147, nombre: "Paco Rabanne Fame In Love", marca: "Paco Rabanne", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, amor" },
+            { id: 148, nombre: "Paris Hilton Paris Hilton Woman", marca: "Paris Hilton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, parisina" },
+            { id: 149, nombre: "Paris Hilton Can Can", marca: "Paris Hilton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, can can" },
+            { id: 150, nombre: "Paris Hilton Heiress", marca: "Paris Hilton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, heredera" },
+            { id: 151, nombre: "Paris Hilton Dazzle", marca: "Paris Hilton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, deslumbrante" },
+            { id: 152, nombre: "Paris Hilton Rosé Rush", marca: "Paris Hilton", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "rosa, floral, rush" },
+            { id: 153, nombre: "Perry Ellis 360", marca: "Perry Ellis", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, 360" },
+            { id: 154, nombre: "Perry Ellis Reserve", marca: "Perry Ellis", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, reserva" },
+            { id: 155, nombre: "Perry Ellis 360 Coral", marca: "Perry Ellis", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, coral" },
+            { id: 156, nombre: "Prada Prada Paradoxe", marca: "Prada", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, paradoja" },
+            { id: 157, nombre: "Prada Candy Sugar Pop", marca: "Prada", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, caramelo, pop" },
+            { id: 158, nombre: "Ralph Lauren Ralph", marca: "Ralph Lauren", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, ralph" },
+            { id: 159, nombre: "Ralph Lauren Big Pony 1", marca: "Ralph Lauren", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, pony" },
+            { id: 160, nombre: "Ralph Lauren Big Pony 2", marca: "Ralph Lauren", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, pony" },
+            { id: 161, nombre: "Sabrina Carpenter Sweet Tooth", marca: "Sabrina Carpenter", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, goloso, caramelo" },
+            { id: 162, nombre: "Salvatore Ferragamo Signorina Libera", marca: "Salvatore Ferragamo", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, libera" },
+            { id: 163, nombre: "Tiffany & Co Tiffany", marca: "Tiffany & Co", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, tiffany" },
+            { id: 164, nombre: "Tommy Hilfiger Hilfiger Woman Candi", marca: "Tommy Hilfiger", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, candi" },
+            { id: 165, nombre: "Tommy Hilfiger Tommy Girl Forever", marca: "Tommy Hilfiger", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, forever" },
+            { id: 166, nombre: "Tous Tous EDT", marca: "Tous", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, tous" },
+            { id: 167, nombre: "Tous Neon Candy", marca: "Tous", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, frutal, neón" },
+            { id: 168, nombre: "Tous Oh! The Origin", marca: "Tous", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, origen" },
+            { id: 169, nombre: "Tous Loveme Onyx", marca: "Tous", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, onyx" },
+            { id: 170, nombre: "Tous Loveme The Emerald Elixir", marca: "Tous", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, esmeralda" },
+            { id: 171, nombre: "Valentino Voce Viva", marca: "Valentino", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, voz viva" },
+            { id: 172, nombre: "Valentino Valentino Born In Roma", marca: "Valentino", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, roma" },
+            { id: 173, nombre: "Valentino Valentino Donna Born In Rom", marca: "Valentino", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, donna" },
+            { id: 174, nombre: "Valentino Valentino Pur Melancholia", marca: "Valentino", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, melancolía" },
+            { id: 175, nombre: "Versace Bright Crystal", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, cristal" },
+            { id: 176, nombre: "Versace Yellow Diamond", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, frutal, diamante" },
+            { id: 177, nombre: "Versace Eros", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, eros" },
+            { id: 178, nombre: "Versace Dylan Blue", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, dylan" },
+            { id: 179, nombre: "Versace Dylan Turquoise", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, turquesa" },
+            { id: 180, nombre: "Versace Bright Crystal Absolu", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, fresco, absolu" },
+            { id: 181, nombre: "Versace Crystal Emerald EDP", marca: "Versace", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, amaderado, esmeralda" },
+            { id: 182, nombre: "Viktor & Rolf Bonbon Couture", marca: "Viktor & Rolf", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "dulce, caramelo, bonbon" },
+            { id: 183, nombre: "Viktor & Rolf Flowerbomb", marca: "Viktor & Rolf", categoria: "dama", imagen: "imagen1.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "floral, explosivo, bomba" },
+            { id: 184, nombre: "Yves Saint Laurent Libre Intense", marca: "Yves Saint Laurent", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, libre" },
+            { id: 185, nombre: "Yves Saint Laurent Black Opium Glitter", marca: "Yves Saint Laurent", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, opio" },
+            { id: 186, nombre: "Yves Saint Laurent Black Opium Over Re", marca: "Yves Saint Laurent", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, opio" },
+            { id: 187, nombre: "Yves Saint Laurent Parisienne", marca: "Yves Saint Laurent", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, parisina" },
+            { id: 188, nombre: "Yves Saint Laurent Libre Le Parfum", marca: "Yves Saint Laurent", categoria: "dama",
+                imagen: "imagen1.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "floral, amaderado, libre" },
+
+            // ========== CABALLERO ==========
+            { id: 189, nombre: "Abercrombie & Fitch Fierce", marca: "Abercrombie & Fitch", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, fresco, fierce" },
+            { id: 190, nombre: "Antonio Banderas The Icon", marca: "Antonio Banderas", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, icono" },
+            { id: 191, nombre: "Armani Acqua Di Gio", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, mediterráneo" },
+            { id: 192, nombre: "Armani Acqua Di Gio Eau", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, ligero" },
+            { id: 193, nombre: "Armani Acqua Di Gio Parfum", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, intenso" },
+            { id: 194, nombre: "Armani Aqua Di Gio Profondo", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, profundo, marino" },
+            { id: 195, nombre: "Armani Aqua Di Gio Profumo", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, profumo" },
+            { id: 196, nombre: "Armani Stronger With You", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, fuerte" },
+            { id: 197, nombre: "Armani Stronger With You Amber", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "ámbar, amaderado, cálido" },
+            { id: 198, nombre: "Armani Stronger With You Oud", marca: "Armani", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "oud, amaderado, intenso" },
+            { id: 199, nombre: "Azzaro Chrome", marca: "Azzaro", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "metálico, fresco, chrome" },
+            { id: 200, nombre: "Azzaro Wanted By Night", marca: "Azzaro", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, nocturno" },
+            { id: 201, nombre: "Benetton United Dreams Green", marca: "Benetton", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "verde, fresco, sueños" },
+            { id: 202, nombre: "Burberry Hero", marca: "Burberry", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, heroico" },
+            { id: 203, nombre: "Burberry Mr. Burberry", marca: "Burberry", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, señor" },
+            { id: 204, nombre: "Bvlgari Aqva Pour Homme", marca: "Bvlgari", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, marino, aqva" },
+            { id: 205, nombre: "Bvlgari Man In Black", marca: "Bvlgari", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, negro" },
+            { id: 206, nombre: "Calvin Klein Eternity", marca: "Calvin Klein", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "fresco, amaderado, eternidad" },
+            { id: 207, nombre: "Calvin Klein Euphoria Men", marca: "Calvin Klein", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, euforia" },
+            { id: 208, nombre: "Carolina Herrera 212 Heroes", marca: "Carolina Herrera", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, héroe" },
+            { id: 209, nombre: "Carolina Herrera 212 Men", marca: "Carolina Herrera", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, 212" },
+            { id: 210, nombre: "Carolina Herrera 212 Sexy Man", marca: "Carolina Herrera", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, sexy" },
+            { id: 211, nombre: "Carolina Herrera 212 VIP", marca: "Carolina Herrera", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, vip" },
+            { id: 212, nombre: "Carolina Herrera Bad Boy", marca: "Carolina Herrera", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, chico malo" },
+            { id: 213, nombre: "Carolina Herrera Bad Boy Dazzling Gard", marca: "Carolina Herrera", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, deslumbrante" },
+            { id: 214, nombre: "Carolina Herrera Bad Boy Cobal", marca: "Carolina Herrera", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, cobalto" },
+            { id: 215, nombre: "Carolina Herrera CH Men", marca: "Carolina Herrera", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, ch" },
+            { id: 216, nombre: "Chanel Allure Homme Sport", marca: "Chanel", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, sport" },
+            { id: 217, nombre: "Chanel Bleu", marca: "Chanel", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, azul" },
+            { id: 218, nombre: "Chanel Egoiste Platinum", marca: "Chanel", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, egoísta" },
+            { id: 219, nombre: "Clinique Happy", marca: "Clinique", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, fresco, feliz" },
+            { id: 220, nombre: "Coach Coach Blue", marca: "Coach", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, azul" },
+            { id: 221, nombre: "CR7 CR7 Fearless", marca: "CR7", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, intrépido" },
+            { id: 222, nombre: "CR7 Legacy", marca: "CR7", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, legado" },
+            { id: 223, nombre: "David Beckham Urban Homme", marca: "David Beckham", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, urbano" },
+            { id: 224, nombre: "Davidoff Cool Water", marca: "Davidoff", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, marino" },
+            { id: 225, nombre: "Diesel Spirit On The Brave", marca: "Diesel", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, valiente" },
+            { id: 226, nombre: "Dior Dior Homme", marca: "Dior", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, iris, elegante" },
+            { id: 227, nombre: "Dior Sauvage", marca: "Dior", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, salvaje" },
+            { id: 228, nombre: "Dolce & Gabbana K By Dolce", marca: "Dolce & Gabbana", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, k" },
+            { id: 229, nombre: "Dolce & Gabbana Light Blue", marca: "Dolce & Gabbana", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, fresco, mediterráneo" },
+            { id: 230, nombre: "Dolce & Gabbana The One", marca: "Dolce & Gabbana", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, único" },
+            { id: 231, nombre: "Ed Hardy Love Luck", marca: "Ed Hardy", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, suerte" },
+            { id: 232, nombre: "Ferrari Black", marca: "Ferrari", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, negro" },
+            { id: 233, nombre: "Ferrari Red", marca: "Ferrari", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, rojo" },
+            { id: 234, nombre: "Givenchy Blue Label", marca: "Givenchy", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, azul" },
+            { id: 235, nombre: "Givenchy Gentleman", marca: "Givenchy", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, iris, caballero" },
+            { id: 236, nombre: "Givenchy Gentleman Society", marca: "Givenchy", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, sociedad" },
+            { id: 237, nombre: "Gucci Gucci Guilty", marca: "Gucci", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, culpable" },
+            { id: 238, nombre: "Gucci Gucci Guilty Black", marca: "Gucci", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, negro" },
+            { id: 239, nombre: "Gucci Guilty Elixir De Parfum", marca: "Gucci", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, elixir" },
+            { id: 240, nombre: "Hugo Boss Boss The Scent", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, aroma" },
+            { id: 241, nombre: "Hugo Boss Boss Bottled", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, frutal, embotellado" },
+            { id: 242, nombre: "Hugo Boss Boss Bottled Elixir", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, elixir" },
+            { id: 243, nombre: "Hugo Boss Hugo Dark Blue", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, oscuro" },
+            { id: 244, nombre: "Hugo Boss Hugo Extreme", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, extremo" },
+            { id: 245, nombre: "Hugo Boss Hugo Just Different", marca: "Hugo Boss", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, diferente" },
+            { id: 246, nombre: "Issey Miyake L'Eau D'Issey", marca: "Issey Miyake", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, issey" },
+            { id: 247, nombre: "Jean Paul Gaultier Scandal", marca: "Jean Paul Gaultier", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, escándalo" },
+            { id: 248, nombre: "Jean Paul Gaultier Le Male Xmas", marca: "Jean Paul Gaultier", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, navidad" },
+            { id: 249, nombre: "Jean Paul Gaultier Le Beau", marca: "Jean Paul Gaultier", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, coco, bello" },
+            { id: 250, nombre: "Jesus Del Pozo Halloween Man", marca: "Jesus Del Pozo", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, halloween" },
+            { id: 251, nombre: "Lacoste 12.12 Blanc", marca: "Lacoste", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, blanco" },
+            { id: 252, nombre: "Lacoste 12.12 Blanc Pure", marca: "Lacoste", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, puro" },
+            { id: 253, nombre: "Lacoste 12.12 Noir", marca: "Lacoste", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, negro" },
+            { id: 254, nombre: "Lacoste Essential", marca: "Lacoste", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, esencial" },
+            { id: 255, nombre: "Lacoste Red", marca: "Lacoste", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, rojo" },
+            { id: 256, nombre: "Montblanc Explorer", marca: "Montblanc", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, explorador" },
+            { id: 257, nombre: "Montblanc Legend", marca: "Montblanc", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, leyenda" },
+            { id: 258, nombre: "Montblanc Starwalker", marca: "Montblanc", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, caminante" },
+            { id: 259, nombre: "Nautica Nautica", marca: "Nautica", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, náutico" },
+            { id: 260, nombre: "Nautica Nautica Voyage", marca: "Nautica", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, fresco, viaje" },
+            { id: 261, nombre: "Paco Rabanne Invictus", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, invicto" },
+            { id: 262, nombre: "Paco Rabanne Invictus Aqua", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, aqua" },
+            { id: 263, nombre: "Paco Rabanne Invictus Victory", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, victoria" },
+            { id: 264, nombre: "Paco Rabanne One Million", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, millón" },
+            { id: 265, nombre: "Paco Rabanne One Million Lucky", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, suerte" },
+            { id: 266, nombre: "Paco Rabanne Phantom", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, fantasma" },
+            { id: 267, nombre: "Paco Rabanne Phantom Legion", marca: "Paco Rabanne", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, legión" },
+            { id: 268, nombre: "Paris Hilton Paris Hilton", marca: "Paris Hilton", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, paris" },
+            { id: 269, nombre: "Perry Ellis 360", marca: "Perry Ellis", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, 360" },
+            { id: 270, nombre: "Perry Ellis 360 Red", marca: "Perry Ellis", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, rojo" },
+            { id: 271, nombre: "Prada Luna Rossa Ocean", marca: "Prada", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, océano" },
+            { id: 272, nombre: "Prada Prada Amber", marca: "Prada", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "ámbar, amaderado, prada" },
+            { id: 273, nombre: "Ralph Lauren Polo Blue Parfum", marca: "Ralph Lauren", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, azul" },
+            { id: 274, nombre: "Salvatore Ferragamo Ferragamo", marca: "Salvatore Ferragamo", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, cítrico, ferragamo" },
+            { id: 275, nombre: "Swiss Army Swiss Army", marca: "Swiss Army", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, ejército" },
+            { id: 276, nombre: "Tommy Hilfiger Impact", marca: "Tommy Hilfiger", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, impacto" },
+            { id: 277, nombre: "Tommy Hilfiger Tommy", marca: "Tommy Hilfiger", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, tommy" },
+            { id: 278, nombre: "Valentino Valentino Uomo", marca: "Valentino", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, iris, uomo" },
+            { id: 279, nombre: "Versace Dylan Blue", marca: "Versace", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "acuático, amaderado, dylan" },
+            { id: 280, nombre: "Versace Eros", marca: "Versace", categoria: "caballero", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, eros" },
+            { id: 281, nombre: "Versace Eros Flame", marca: "Versace", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, llama" },
+            { id: 282, nombre: "Versace Versace Pour Homme", marca: "Versace", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, versace" },
+            { id: 283, nombre: "Yves Saint Laurent L'Homme Libre", marca: "Yves Saint Laurent", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, libre" },
+            { id: 284, nombre: "Yves Saint Laurent Myslf Eau De Parfum", marca: "Yves Saint Laurent", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, especiado, myself" },
+            { id: 285, nombre: "Yves Saint Laurent Y", marca: "Yves Saint Laurent", categoria: "caballero", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, y" },
+            { id: 286, nombre: "Yves Saint Laurent Y Eau De Parfum", marca: "Yves Saint Laurent", categoria: "caballero",
+                imagen: "imagen2.jpg", precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML",
+            aroma: "amaderado, cítrico, y" },
+
+            // ========== ÁRABES ==========
+            { id: 287, nombre: "Afnan 9PM", marca: "Afnan", categoria: "arabe", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, nocturno" },
+            { id: 288, nombre: "Armaf Club De Nuit Intense Man", marca: "Armaf", categoria: "arabe", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, cítrico, intenso" },
+            { id: 289, nombre: "Armaf Odyssey Mandarin Sky", marca: "Armaf", categoria: "arabe", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "cítrico, amaderado, mandarina" },
+            { id: 290, nombre: "Armaf Odyssey Mega Man", marca: "Armaf", categoria: "arabe", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "amaderado, especiado, mega" },
+            { id: 291, nombre: "Armaf Odyssey Aoud", marca: "Armaf", categoria: "arabe", imagen: "imagen2.jpg", precio_60: 250,
+                precio_10: 80, tallas: "60 ML · 10 ML", aroma: "oud, amaderado, intenso" },
+            { id: 292, nombre: "Al Haramain Amber Oud Aqua Dubai", marca: "Al Haramain", categoria: "arabe", imagen: "imagen2.jpg",
+                precio_60: 250, precio_10: 80, tallas: "60 ML · 10 ML", aroma: "ámbar, oud, dubai" }
+        ];
+
+        // ============================================================
+        // ESTADO
+        // ============================================================
+        let carrito = [];
+        let darkMode = false;
+
+        // ============================================================
+        // DOM ELEMENTS
+        // ============================================================
+        const cartBadge = document.getElementById('cartBadge');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const cartItems = document.getElementById('cartItems');
+        const totalPrice = document.getElementById('totalPrice');
+        const btnCheckout = document.getElementById('btnCheckout');
+        const btnInfoWhatsApp = document.getElementById('btnInfoWhatsApp');
+        const cartIcon = document.getElementById('cartIcon');
+        const closeCart = document.getElementById('closeCart');
+        const btnDarkMode = document.getElementById('btnDarkMode');
+
+        // ============================================================
+        // MODO OSCURO/CLARO
+        // ============================================================
+        function toggleDarkMode() {
+            darkMode = !darkMode;
+            document.body.classList.toggle('dark-mode', darkMode);
+            btnDarkMode.textContent = darkMode ? '☀️' : '🌙';
+            localStorage.setItem('darkMode', darkMode ? 'true' : 'false');
+        }
+
+        // Cargar preferencia guardada
+        if (localStorage.getItem('darkMode') === 'true') {
+            darkMode = true;
+            document.body.classList.add('dark-mode');
+            btnDarkMode.textContent = '☀️';
+        }
+
+        btnDarkMode.addEventListener('click', toggleDarkMode);
+
+        // ============================================================
+        // FUNCIÓN ACORDEÓN
+        // ============================================================
+        function toggleCategoria(header) {
+            const contenido = header.nextElementSibling;
+            const toggleIcon = header.querySelector('.toggle-icon');
+
+            if (contenido.classList.contains('open')) {
+                contenido.classList.remove('open');
+                toggleIcon.classList.remove('open');
+            } else {
+                contenido.classList.add('open');
+                toggleIcon.classList.add('open');
+            }
+        }
+
+        // ============================================================
+        // FUNCIONES DE RENDERIZADO POR CATEGORÍA
+        // ============================================================
+
+        function renderCategoria(listaId, buscarId, categoria) {
+            const lista = document.getElementById(listaId);
+            const buscar = document.getElementById(buscarId);
+
+            function filtrar() {
+                const term = buscar.value.toLowerCase().trim();
+                const filtrados = productos.filter(p => {
+                    if (p.categoria !== categoria) return false;
+                    if (!term) return true;
+                    return p.nombre.toLowerCase().includes(term) ||
+                        p.marca.toLowerCase().includes(term) ||
+                        p.aroma.toLowerCase().includes(term);
+                });
+
+                if (filtrados.length === 0) {
+                    lista.innerHTML = `<div class="sin-resultados">No encontramos perfumes que coincidan con tu búsqueda.</div>`;
+                    return;
+                }
+
+                lista.innerHTML = filtrados.map(p => `
+                        <div class="product-item-cat" data-id="${p.id}">
+                            <div class="info">
+                                <div class="name">${p.nombre}</div>
+                                <div>
+                                    <span class="marca">${p.marca}</span>
+                                    <span class="aroma-tag">${p.aroma}</span>
+                                </div>
+                            </div>
+                            <div class="price-info">
+                                $250 <small>60 ML</small> · $80 <small>10 ML</small>
+                            </div>
+                            <button class="btn-add" onclick="agregarAlCarrito(${p.id})">➕ Agregar</button>
+                        </div>
+                    `).join('');
+            }
+
+            buscar.addEventListener('input', filtrar);
+            filtrar();
+        }
+
+        // ============================================================
+        // CARRITO
+        // ============================================================
+
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id);
+            if (!producto) return;
+
+            const existente = carrito.find(item => item.id === id);
+            if (existente) {
+                existente.cantidad += 1;
+            } else {
+                carrito.push({ ...producto, cantidad: 1 });
+            }
+
+            actualizarCarrito();
+
+            const item = document.querySelector(`.product-item-cat[data-id="${id}"]`);
+            if (item) {
+                const btn = item.querySelector('.btn-add');
+                btn.textContent = '✅ Agregado';
+                btn.classList.add('added');
+                setTimeout(() => {
+                    btn.textContent = '➕ Agregar';
+                    btn.classList.remove('added');
+                }, 1200);
+            }
+        }
+
+        function quitarDelCarrito(id) {
+            carrito = carrito.filter(item => item.id !== id);
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartBadge.textContent = totalItems;
+
+            if (carrito.length === 0) {
+                cartItems.innerHTML = `<div class="cart-empty">No hay productos en tu carrito.</div>`;
+                totalPrice.textContent = '$0';
+                btnCheckout.disabled = true;
+                btnCheckout.href = '#';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            carrito.forEach(item => {
+                const subtotal = item.precio_60 * item.cantidad;
+                total += subtotal;
+                html += `
+                        <div class="cart-item">
+                            <div class="item-info">
+                                <div class="item-name">${item.nombre}</div>
+                                <div class="item-detail">${item.categoria === 'caballero' ? 'Caballero' : item.categoria === 'dama' ? 'Dama' : 'Árabe'} · ${item.tallas} · x${item.cantidad}</div>
+                            </div>
+                            <div class="item-price">$${subtotal}</div>
+                            <button class="btn-remove" onclick="quitarDelCarrito(${item.id})">✕</button>
+                        </div>
+                    `;
+            });
+
+            cartItems.innerHTML = html;
+            totalPrice.textContent = `$${total}`;
+            btnCheckout.disabled = false;
+
+            const mensaje = generarMensajeWhatsApp();
+            btnCheckout.href = `https://wa.me/528134674547?text=${encodeURIComponent(mensaje)}`;
+            btnInfoWhatsApp.href = `https://wa.me/528134674547?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20perfumes%20de%20Vedas.`;
+        }
+
+        function generarMensajeWhatsApp() {
+            let mensaje = 'Hola, quiero hacer un pedido de perfumes Vedas:\n\n';
+            carrito.forEach(item => {
+                mensaje += `• ${item.nombre} (${item.marca}) - Cantidad: ${item.cantidad} - ${item.tallas} - $${item.precio_60 * item.cantidad}\n`;
+            });
+            const total = carrito.reduce((sum, item) => sum + item.precio_60 * item.cantidad, 0);
+            mensaje += `\nTotal: $${total}\n\n`;
+            mensaje += '✅ Confirmo mi pedido. ¡Gracias!';
+            return mensaje;
+        }
+
+        // ============================================================
+        // EVENTOS DEL CARRITO
+        // ============================================================
+
+        cartIcon.addEventListener('click', () => {
+            cartOverlay.classList.add('open');
+            actualizarCarrito();
+        });
+
+        closeCart.addEventListener('click', () => {
+            cartOverlay.classList.remove('open');
+        });
+
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) {
+                cartOverlay.classList.remove('open');
+            }
+        });
+
+        // ============================================================
+        // INICIALIZAR
+        // ============================================================
+
+        renderCategoria('listaDama', 'buscarDama', 'dama');
+        renderCategoria('listaCaballero', 'buscarCaballero', 'caballero');
+        renderCategoria('listaArabe', 'buscarArabe', 'arabe');
+        actualizarCarrito();
+
+        console.log('🌿 Vedas Perfumería - Catálogo profesional con acordeón cargado correctamente');
+        console.log(`📦 Total de perfumes: ${productos.length}`);
+        console.log('💬 WhatsApp: 81 3467 4547');
+        console.log('🔍 Busca por nombre, marca o aroma (ej: floral, amaderado, oud)');
+        console.log('🌙 Modo oscuro/claro disponible con el botón ☀️/🌙');
+    </script>
+
+</body>
+</html>
